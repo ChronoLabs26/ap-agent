@@ -24,5 +24,8 @@ build-backend = "setuptools.build_meta"
 [tool.setuptools]
 packages = ["ap_agent", "ap_agent.checks"]
 
+[tool.setuptools.package-data]
+ap_agent = ["static/*"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]

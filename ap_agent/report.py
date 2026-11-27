@@ -9,7 +9,10 @@ from . import config
 from .models import Decision, InvoiceOutcome, Status
 
 
-def write_reports(outcomes: list[InvoiceOutcome], out_dir: Path | None = None) -> dict[str, Path]:
+def write_reports(outcomes: list[InvoiceOutcome], out_dir: Path | None = None,
+                  actions: dict[str, dict] | None = None) -> dict[str, Path]:
+    """actions: human decisions from the dashboard, keyed by file (approve / reject / request_info)."""
+    actions = actions or {}
     out_dir = out_dir or config.OUTPUT_DIR
     out_dir.mkdir(parents=True, exist_ok=True)
     md = out_dir / "exceptions_report.md"
@@ -52,6 +55,8 @@ def write_reports(outcomes: list[InvoiceOutcome], out_dir: Path | None = None) -
         w = csv.writer(f)
         w.writerow(["entity_id", "vendor_id", "invoice_number", "gross_total", "currency", "approver", "status"])
         for o in by[Decision.READY_FOR_APPROVAL]:
+            act = actions.get(o.source_file, {}).get("action")
+            status = {"approve": "APPROVED", "reject": "REJECTED", "request_info": "INFO_REQUESTED"}.get(act, "PENDING_APPROVAL")
             w.writerow([o.entity_id, o.vendor_id, o.invoice_number, f"{o.gross_total:.2f}", o.currency,
-                        o.approver, "PENDING_APPROVAL"])
+                        o.approver, status])
     return {"report": md, "payment_proposal": pay}

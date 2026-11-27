@@ -50,6 +50,7 @@ The same tools are exposed three ways:
 - **Batch agent** (`ap_agent/agent.py`): a Claude tool-use loop that works the whole inbox. Run it on a schedule.
 - **MCP server** (`mcp_server.py`): the same tools for Claude Code or any MCP client, for interactive work on exceptions.
 - **Offline pipeline** (`--offline`): rules only, no API key. This is what CI runs.
+- **Web dashboard** (`ap_agent/web.py`): start a run (rules only or Claude agent) and watch it live; open each invoice's checks, the agent's note, extracted data, PDF and audit trail; approve, reject or request info (approve is only possible on invoices the rules marked ready, and every action is logged); and ask the agent questions in a chat that has read-only tools (`ap_agent/chat.py`), so it can explain but never change a decision. Standard library only.
 
 ## Controls
 
@@ -77,6 +78,9 @@ cp .env.example .env   # add your key
 source .env
 python -m ap_agent.cli run
 python -m ap_agent.cli run --claude-extract   # Claude also reads the PDFs
+
+# Web dashboard at http://127.0.0.1:8770
+python -m ap_agent.cli ui
 
 pytest -q
 ```
