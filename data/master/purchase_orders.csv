@@ -1,0 +1,14 @@
+po_number,line,entity_id,vendor_id,description,qty,unit_price
+PO-NL-1001,1,NL01,V001,Ergonomic office chairs,10,245.0
+PO-NL-1001,2,NL01,V001,Standing desks,5,520.0
+PO-DE-2001,1,DE01,V002,Managed IT support - November,1,4800.0
+PO-NL-1002,1,NL01,V003,Cloud architecture consulting (days),8,950.0
+PO-DE-2002,1,DE01,V003,Data migration workshop,1,6200.0
+PO-NL-1003,1,NL01,V001,Printer toner cartridges,40,62.5
+PO-DE-2003,1,DE01,V006,Laptops 14in,12,1350.0
+PO-ES-4001,1,ES01,V004,Warehouse storage - November (pallets),60,18.0
+PO-ES-4002,1,ES01,V005,Customer analytics dashboard build,1,9500.0
+PO-DE-2004,1,DE01,V006,Server rack and switches,1,48500.0
+PO-IT-3001,1,IT01,V003,Consulting - process review,5,900.0
+PO-NL-1004,1,NL01,V002,Security audit,1,7500.0
+PO-IT-3002,1,IT01,V006,Docking stations,20,189.0

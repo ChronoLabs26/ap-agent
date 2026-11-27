@@ -1,0 +1,5 @@
+entity_id,name,country,vat_id,currency
+NL01,Demo Group B.V.,NL,NL123456789B01,EUR
+DE01,Demo Group GmbH,DE,DE123456789,EUR
+IT01,Demo Group S.r.l.,IT,IT12345678901,EUR
+ES01,Demo Group S.L.,ES,ESB12345678,EUR

@@ -1,0 +1,4 @@
+# Run the AP agent every weekday at 07:30 Zurich time, before the AP team starts.
+# Install with: crontab crontab.example   (edit the path and key location first)
+CRON_TZ=Europe/Zurich
+30 7 * * 1-5  cd /path/to/ap-agent && . ./.env && .venv/bin/python -m ap_agent.cli run >> output/cron.log 2>&1

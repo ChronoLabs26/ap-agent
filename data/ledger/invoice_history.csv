@@ -1,0 +1,4 @@
+entity_id,vendor_id,invoice_number,invoice_date,gross,currency
+NL01,V001,POS-2026-0871,2026-10-06,1512.5,EUR
+DE01,V002,RIT-10422,2026-10-31,5712.0,EUR
+NL01,V001,POS-2026-0950,2026-11-05,3025.0,EUR

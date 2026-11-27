@@ -1,0 +1,58 @@
+[
+  {
+    "file": "01_clean_domestic_nl.pdf",
+    "scenario": "Clean NL domestic, 3-way match"
+  },
+  {
+    "file": "02_clean_domestic_de.pdf",
+    "scenario": "Clean DE domestic services"
+  },
+  {
+    "file": "03_reverse_charge_ok.pdf",
+    "scenario": "IT supplier to NL entity, correct reverse charge"
+  },
+  {
+    "file": "04_wrong_foreign_vat.pdf",
+    "scenario": "IT supplier charged Italian VAT to DE entity"
+  },
+  {
+    "file": "05_duplicate_resubmission.pdf",
+    "scenario": "Resubmission of a booked invoice, number reformatted"
+  },
+  {
+    "file": "06_qty_not_received.pdf",
+    "scenario": "Invoiced 12 laptops, only 10 received"
+  },
+  {
+    "file": "07_price_variance.pdf",
+    "scenario": "Unit price 9% above PO"
+  },
+  {
+    "file": "08_unknown_vendor.pdf",
+    "scenario": "Supplier not in vendor master"
+  },
+  {
+    "file": "09_vat_arithmetic_error.pdf",
+    "scenario": "VAT amount does not equal net x rate"
+  },
+  {
+    "file": "10_invalid_vat_id.pdf",
+    "scenario": "Supplier VAT ID has wrong format"
+  },
+  {
+    "file": "11_rc_note_missing.pdf",
+    "scenario": "Cross-border, zero VAT, but no reverse-charge wording"
+  },
+  {
+    "file": "12_uk_vat_charged.pdf",
+    "scenario": "UK supplier charged 20% UK VAT to ES entity"
+  },
+  {
+    "file": "13_large_clean_de.pdf",
+    "scenario": "Clean but above CFO approval threshold"
+  },
+  {
+    "file": "14_non_po_reduced_rate.pdf",
+    "scenario": "Non-PO invoice at reduced 10% ES rate"
+  }
+]
