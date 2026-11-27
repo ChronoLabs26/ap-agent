@@ -42,13 +42,16 @@ def run_agent(session: Session | None = None, client=None, max_turns: int = 80) 
 
     for _ in range(max_turns):
         resp = client.messages.create(
-            model=config.MODEL, max_tokens=4000, system=SYSTEM_PROMPT,
+            model=config.MODEL, max_tokens=16000,  # adaptive thinking shares this budget
+            system=SYSTEM_PROMPT,
             tools=TOOL_SPECS, messages=messages,
         )
         messages.append({"role": "assistant", "content": resp.content})
         if resp.stop_reason != "tool_use":
             text = "".join(getattr(b, "text", "") for b in resp.content if b.type == "text")
-            session.audit.log("agent_finished", None, message=text)
+            # end_turn is the normal finish. max_tokens or refusal also stop the loop;
+            # the fallback below then decides any unfinished invoice by the rules.
+            session.audit.log("agent_finished", None, stop_reason=resp.stop_reason, message=text)
             break
 
         results = []

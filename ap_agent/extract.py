@@ -10,7 +10,6 @@ Two extractors with the same output (an `Invoice`):
 from __future__ import annotations
 
 import base64
-import json
 import re
 from pathlib import Path
 
@@ -68,38 +67,33 @@ def extract_offline(path: Path) -> Invoice:
     return Invoice(**data)
 
 
-EXTRACTION_PROMPT = """Extract this supplier invoice into JSON matching the schema below.
+EXTRACTION_PROMPT = """Extract this supplier invoice.
 Rules:
 - Copy values exactly as printed. Do not correct arithmetic, VAT IDs or rates.
 - If a field is not on the invoice, use an empty string (or 0 for numbers).
 - Dates as YYYY-MM-DD. vat_rate as a percent number (21 for 21%).
-- notes: any VAT wording such as reverse charge or exemption references, verbatim.
-Return only the JSON object, no prose.
-
-Schema:
-{schema}
-"""
+- notes: any VAT wording such as reverse charge or exemption references, verbatim."""
 
 
 def extract_with_claude(path: Path, client=None) -> Invoice:
+    """Structured outputs: the API constrains the reply to the Invoice schema and
+    the SDK validates it, so there is no free-text JSON to parse."""
     import anthropic
 
     client = client or anthropic.Anthropic()
     pdf_b64 = base64.standard_b64encode(path.read_bytes()).decode()
-    schema = json.dumps(Invoice.model_json_schema(), indent=1)
-    resp = client.messages.create(
+    resp = client.messages.parse(
         model=config.MODEL,
-        max_tokens=2000,
+        max_tokens=16000,  # room for adaptive thinking plus the JSON
         messages=[{
             "role": "user",
             "content": [
                 {"type": "document", "source": {"type": "base64", "media_type": "application/pdf", "data": pdf_b64}},
-                {"type": "text", "text": EXTRACTION_PROMPT.format(schema=schema)},
+                {"type": "text", "text": EXTRACTION_PROMPT},
             ],
         }],
+        output_format=Invoice,
     )
-    raw = "".join(b.text for b in resp.content if b.type == "text").strip()
-    raw = re.sub(r"^```(?:json)?|```$", "", raw, flags=re.MULTILINE).strip()
-    data = json.loads(raw)
-    data["source_file"] = path.name
-    return Invoice(**data)  # pydantic validates types; bad output raises
+    if resp.stop_reason != "end_turn" or resp.parsed_output is None:
+        raise ValueError(f"extraction of {path.name} stopped with {resp.stop_reason}")
+    return resp.parsed_output.model_copy(update={"source_file": path.name})

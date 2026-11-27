@@ -47,3 +47,11 @@ def test_intra_eu_reverse_charge():
 def test_third_country_supplier():
     assert check_vat_treatment(make(supplier_country="CH", vat_rate=0, vat_amount=0, gross_total=100), DE).status == Status.PASS
     assert check_vat_treatment(make(supplier_country="CH", vat_rate=8.1, vat_amount=8.1, gross_total=108.1), DE).status == Status.FAIL
+
+
+def test_missing_supplier_country_is_not_treated_as_non_eu(session):
+    from ap_agent.checks.vat import check_vat_treatment
+    from ap_agent.extract import extract_offline
+    inv = extract_offline(session.inbox / "03_reverse_charge_ok.pdf").model_copy(update={"supplier_country": ""})
+    res = check_vat_treatment(inv, {"entity_id": "NL01", "country": "NL"})
+    assert res.status.value == "FAIL"

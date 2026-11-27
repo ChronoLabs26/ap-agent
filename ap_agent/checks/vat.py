@@ -92,7 +92,12 @@ def check_vat_treatment(inv: Invoice, entity: dict | None) -> CheckResult:
     if entity is None:
         return CheckResult(check=name, status=Status.FAIL, message="Cannot assess VAT: buyer entity unknown", details={})
 
-    sup, buy = inv.supplier_country.upper(), entity["country"]
+    sup, buy = inv.supplier_country.upper().strip(), entity["country"]
+    if not re.fullmatch(r"[A-Z]{2}", sup):
+        # Without this, a missing country would fall through to the non-EU branch and pass.
+        return CheckResult(check=name, status=Status.FAIL,
+                           message="Supplier country missing or invalid: cannot determine VAT treatment",
+                           details={"supplier_country": inv.supplier_country})
     charged = inv.vat_amount > config.AMOUNT_ROUNDING_TOLERANCE or inv.vat_rate > 0
 
     if sup == buy:  # domestic
